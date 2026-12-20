@@ -6,6 +6,7 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    document.documentElement.classList.add("reveal-ready");
     const io = new IntersectionObserver(
       ([e]) => {
         if (e?.isIntersecting) {
