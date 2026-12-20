@@ -3,7 +3,6 @@ import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { projects, type Project } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { IllustrativeNote } from "./Reveal";
 
 type Media = { kind: "film" | "photo"; src: string; poster: string };
 
@@ -145,7 +144,6 @@ export function ProjectViewer({
               <p className="mt-3 font-serif text-2xl italic text-beige">{project.tagline}</p>
             )}
             <p className="mt-6 leading-relaxed text-ivory/80">{project.text}</p>
-            {!project.real && <IllustrativeNote className="mt-4 text-ivory/50" />}
           </div>
           <div>
             <p className="eyebrow text-gold">Design highlights</p>

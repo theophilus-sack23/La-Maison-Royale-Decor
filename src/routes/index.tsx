@@ -11,7 +11,7 @@ import {
   type Project,
 } from "@/lib/site";
 import { AmbientVideo, FilmPreview } from "@/components/site/Film";
-import { IllustrativeNote, Reveal } from "@/components/site/Reveal";
+import { Reveal } from "@/components/site/Reveal";
 import { ProjectViewer } from "@/components/site/ProjectViewer";
 
 export const Route = createFileRoute("/")({
@@ -184,7 +184,6 @@ function Home() {
         <Reveal>
           <p className="eyebrow text-primary">Portfolio</p>
           <h2 className="mt-5 text-5xl md:text-6xl">Spaces that tell a story.</h2>
-          <IllustrativeNote className="mt-4" />
         </Reveal>
         <div className="mt-14 grid auto-rows-[260px] gap-5 md:grid-cols-12">
           {featuredProjects.map((p, i) => (

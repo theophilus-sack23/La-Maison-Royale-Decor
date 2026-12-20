@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { images, projects, services, type Film } from "@/lib/site";
-import { IllustrativeNote, PageHero, Reveal } from "@/components/site/Reveal";
+import { PageHero, Reveal } from "@/components/site/Reveal";
 import { FilmCard } from "@/components/site/Film";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +34,6 @@ function Services() {
         img={images.tv}
       />
       <div className="mx-auto max-w-7xl px-6 py-24 md:px-10">
-        <IllustrativeNote />
         {services.map((s, i) => (
           <section key={s.slug} id={s.slug} className="scroll-mt-28 border-b py-20">
             <div className="grid items-center gap-12 md:grid-cols-2">

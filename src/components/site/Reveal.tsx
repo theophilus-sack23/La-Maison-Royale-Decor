@@ -40,11 +40,3 @@ export function PageHero({ eyebrow, title, text, img }: { eyebrow: string; title
     </section>
   );
 }
-
-export function IllustrativeNote({ className }: { className?: string }) {
-  return (
-    <p className={cn("text-xs italic text-muted-foreground", className)}>
-      Some imagery shown is illustrative design inspiration and is being replaced with photographs of completed La Maison Royale projects.
-    </p>
-  );
-}

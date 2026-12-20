@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { categories, images, projects, type Project } from "@/lib/site";
-import { IllustrativeNote, PageHero } from "@/components/site/Reveal";
+import { PageHero } from "@/components/site/Reveal";
 import { ProjectViewer } from "@/components/site/ProjectViewer";
 import { FilmPreview } from "@/components/site/Film";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,6 @@ function Gallery() {
             </button>
           ))}
         </div>
-        <IllustrativeNote className="mt-6" />
         <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p) => {
             const lead = p.films?.[0];
