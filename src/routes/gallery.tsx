@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { categories, images, projects, type Project } from "@/lib/site";
+import { categories, images, projects, type Project, pageUrl } from "@/lib/site";
 import { PageHero } from "@/components/site/Reveal";
 import { ProjectViewer } from "@/components/site/ProjectViewer";
 import { FilmPreview } from "@/components/site/Film";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
+      pageUrl("/gallery").meta,
       { title: "Projects & Gallery | La Maison Royale Décor" },
       {
         name: "description",
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/gallery")({
         content: "A portfolio of interior design and furniture work from Accra.",
       },
     ],
+    links: [pageUrl("/gallery").link],
   }),
   component: Gallery,
 });

@@ -17,6 +17,15 @@ import champagneSmokeHero from "@/assets/tv/champagne-smoke-hero.jpg";
 import walnutAndStone from "@/assets/tv/walnut-and-stone.jpg";
 import flutedIvory from "@/assets/tv/fluted-ivory.jpg";
 
+/** The site's one official address. Every page declares its canonical URL under it. */
+export const SITE_URL = "https://www.lamaisonroyaldecor.com";
+
+/** Canonical link + og:url for a page path such as "/about" — keeps Google from indexing duplicate copies. */
+export function pageUrl(path: string) {
+  const href = SITE_URL + (path === "/" ? "/" : path);
+  return { meta: { property: "og:url", content: href }, link: { rel: "canonical", href } };
+}
+
 /**
  * Business contact details. Confirmed by client.
  * Phone/WhatsApp must be in international format without "+", e.g. "233XXXXXXXXX".

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { images, projects, services, type Film } from "@/lib/site";
+import { images, projects, services, type Film, pageUrl } from "@/lib/site";
 import { PageHero, Reveal } from "@/components/site/Reveal";
 import { FilmCard } from "@/components/site/Film";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
+      pageUrl("/services").meta,
       { title: "Our Services | Custom TV Consoles, Kitchens & Wardrobes in Accra" },
       {
         name: "description",
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/services")({
           "Designed around your lifestyle: interior design and furniture solutions in Ghana.",
       },
     ],
+    links: [pageUrl("/services").link],
   }),
   component: Services,
 });

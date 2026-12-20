@@ -9,6 +9,7 @@ import {
   reel,
   services,
   type Project,
+  pageUrl,
 } from "@/lib/site";
 import { AmbientVideo, FilmPreview } from "@/components/site/Film";
 import { Reveal } from "@/components/site/Reveal";
@@ -17,11 +18,12 @@ import { ProjectViewer } from "@/components/site/ProjectViewer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      pageUrl("/").meta,
       { title: "La Maison Royale Décor | Interior Designers in Accra, Ghana" },
       {
         name: "description",
         content:
-          "Bespoke interior design, custom TV consoles, modern kitchens, wardrobes and complete home furnishing in Accra, Ghana.",
+          "La Maison Royale Décor is an interior design and custom furniture company in Accra, Ghana: TV consoles and media walls, modern kitchens, wardrobes, wine displays and complete home furnishing.",
       },
       {
         property: "og:title",
@@ -32,6 +34,7 @@ export const Route = createFileRoute("/")({
         content: "Luxury interior design and furniture solutions in Accra, Ghana.",
       },
     ],
+    links: [pageUrl("/").link],
   }),
   component: Home,
 });
