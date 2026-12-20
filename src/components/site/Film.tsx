@@ -2,6 +2,7 @@ import { Play } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { formatDuration, type Film } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { noDownload } from "@/lib/video";
 
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,6 +38,7 @@ export function AmbientVideo({
   }, []);
   return (
     <video
+      {...noDownload}
       ref={ref}
       src={src}
       poster={poster}
@@ -125,6 +127,7 @@ export function FilmPreview({
         )}
       />
       <video
+        {...noDownload}
         ref={ref}
         src={film.src}
         muted
@@ -165,6 +168,7 @@ export function FilmCard({ film, className }: { film: Film; className?: string }
       <div className="relative aspect-[9/16] overflow-hidden bg-ink">
         {playing ? (
           <video
+            {...noDownload}
             src={film.src}
             poster={film.poster}
             controls

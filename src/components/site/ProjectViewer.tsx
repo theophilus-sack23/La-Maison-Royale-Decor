@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { projects, type Project } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { noDownload } from "@/lib/video";
 
 type Media = { kind: "film" | "photo"; src: string; poster: string };
 
@@ -72,6 +73,7 @@ export function ProjectViewer({
         <div className="relative flex items-center justify-center">
           {current.kind === "film" ? (
             <video
+              {...noDownload}
               key={current.src}
               src={current.src}
               poster={current.poster}
