@@ -2,6 +2,20 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { SITE_URL } from "./lib/site";
+
+/**
+ * Hosts that must forward to the official domain, so search engines only ever
+ * index www.lamaisonroyaldecor.com. Per-deploy preview URLs are not listed and keep working.
+ */
+const REDIRECT_HOSTS = new Set(["lamaisonroyaledecor.vercel.app", "lamaisonroyaldecor.com"]);
+
+function officialDomainRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const host = (request.headers.get("x-forwarded-host") ?? url.host).toLowerCase();
+  if (!REDIRECT_HOSTS.has(host)) return null;
+  return Response.redirect(SITE_URL + url.pathname + url.search, 308);
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -46,6 +60,8 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = officialDomainRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
